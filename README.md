@@ -1,22 +1,21 @@
-# 🎮 SMART Steam Workshop Loader
+# SMART Steam Workshop Loader
 
-[![Electron](https://img.shields.io/badge/Electron-2B2E3A?style=for-the-badge&logo=electron&logoColor=9FEAF9)](https://www.electronjs.org/)
-[![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Electron](https://shields.io)](https://electronjs.org)
+[![Windows](https://shields.io)](https://microsoft.com)
+[![License: MIT](https://shields.io)](https://opensource.org)
 
-**SMART Steam Workshop Loader** is a powerful desktop application built for downloading Steam Workshop mods and collections in bulk. Say goodbye to manually entering commands in the console — just paste your links, and the app handles the rest.
+Desktop GUI wrapper around SteamCMD for downloading Steam Workshop mods and collections in bulk. Paste your links or IDs, and the app queues everything up without manual console commands.
 
-## ✨ Features
+## Features
+* **Collections & single mods:** Paste a link or ID — the app checks if it's a collection and grabs all included items automatically.
+* **Fallback parser:** Uses a 3-step lookup (Steam API -> Chromium DOM scraping -> Regex) to extract mod IDs even if the API fails or rate-limits.
+* **Download tracking:** Shows real-time speed (MB/s), total download size, and ETA.
+* **Session & User-Agent handling:** Configured to get past basic Steam anti-bot checks when scraping collection pages.
+* **Localization:** Interface and console logs translated into English, Russian, and Spanish.
+* **Themes & logs:** Dark and Light themes with color-coded console output.
+* **Bundled SteamCMD:** `steamcmd.exe` is included in the build, so you don't need to install or configure it separately.
 
-* **Collections & Single Mods:** Just paste a link or ID. The app automatically detects whether it's a single mod or a collection and extracts all child items.
-* **Cascading Parser:** A smart detection algorithm uses three levels of validation (Official Steam API -> DOM Parsing via Chromium -> Regular Expressions). If one method fails, the next one kicks in.
-* **Accurate Progress Bar:** Tracks real download speed (MB/s), total size, and estimated time of arrival (ETA).
-* **Anti-Bot Protection Bypass:** Configured User-Agent and session handling allow bypassing simple Steam anti-bot checks during page parsing.
-* **Multi-language:** Full localization of the UI and console logs into English, Russian, and Spanish.
-* **Modern UI:** Dark and Light themes, plus a convenient color-coded console output.
-* **Built-in SteamCMD:** No additional installations required — Valve's utility is already bundled into the installer.
-
-## 📸 Screenshots
+## Screenshots
 
 <div align="center">
   <img width="800" alt="Black Theme" src="https://github.com/user-attachments/assets/d3def4ba-01c6-4e5b-87ce-cf4d7783ddd5" />
@@ -28,17 +27,19 @@
   <i>Light Theme</i>
 </div>
 
-## 🚀 How It Works
+## How it works
+1. You paste Workshop URLs or numeric IDs.
+2. The app queries the Steam API to see if an ID belongs to a single item or a collection.
+3. If the API doesn't return the items, a hidden Electron window loads the page and parses the IDs directly from the DOM.
+4. Before starting the download, the app fetches file sizes from Valve's servers to skip deleted mods and calculate progress.
+5. `steamcmd.exe` runs in the background and saves everything to `steamapps/workshop/content/`.
 
-1. Paste links or IDs (e.g., from your browser).
-2. The app extracts numeric IDs and queries the Steam API to check if the object is a collection.
-3. If the API doesn't respond, a hidden Electron window loads the page and scrapes the mod IDs directly from the HTML structure (even if they are loaded dynamically).
-4. Before downloading, the app requests the exact file sizes from Valve to filter out deleted mods and build an accurate progress graph.
-5. `steamcmd.exe` is launched, downloading the mods into the `steamapps/workshop/content/` folder.
+## Running from source
+Make sure you have [Node.js](https://nodejs.org) installed, then run:
 
-## 💻 Running from Source
-
-1. Make sure you have [Node.js](https://nodejs.org/) installed.
-2. Clone the repository:
-   ```bash
-   git clone https://github.com/Hate6-0/SMARTSteamWorkshopLoader.git
+```bash
+git clone https://github.com
+cd SMARTSteamWorkshopLoader
+npm install
+npm start
+```
